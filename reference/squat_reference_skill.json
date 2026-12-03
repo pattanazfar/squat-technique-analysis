@@ -1,0 +1,88 @@
+{
+  "version": "1.4.0",
+  "title": "Side-view squat assessment skill",
+  "source": "Document_for_skill.pdf, reference pages 1-35 in the hiring assignment",
+  "criteria": [
+    {
+      "id": "depth",
+      "title": "Depth below parallel",
+      "source_pages": [2, 33, 35],
+      "supported_views": ["side"],
+      "evidence": "Bottom frame with hip crease estimate and top of patella/knee estimate visible.",
+      "standard": "The hip-side of the line between hip joint and top of patella drops below parallel with the ground.",
+      "feedback": "Aim to reach full depth while maintaining controlled balance.",
+      "technical_measurement": {
+        "metric": "pose_hip_minus_pose_knee_pixels",
+        "limitation": "Hip and knee pose landmarks approximate the hip crease and top of the patella. Small differences near parallel are sensitive to landmark placement."
+      }
+    },
+    {
+      "id": "bar_path",
+      "title": "Bar over mid-foot",
+      "source_pages": [32],
+      "supported_views": ["side"],
+      "evidence": "Tracked horizontal bar estimate and foot landmarks through the repetition.",
+      "standard": "The bar is directly over the middle of the foot.",
+      "feedback": "Keep the load balanced over the middle of the foot.",
+      "technical_measurement": {
+        "metric": "bar_reference_near_shoulder_minus_foot_midpoint_pixels",
+        "max_tracking_offset_fraction_of_frame_width": 0.04,
+        "limitation": "This is a computer-vision tracking uncertainty allowance, not an exercise-standard threshold."
+      }
+    },
+    {
+      "id": "back_angle",
+      "title": "Back angle",
+      "source_pages": [32, 33, 35],
+      "supported_views": ["side"],
+      "evidence": "Shoulder, hip, and ankle landmarks around the bottom and ascent.",
+      "standard": "The back is not vertical; a back angle that is too vertical or too horizontal adversely affects hip drive and depth.",
+      "feedback": "Maintain a controlled, non-vertical torso angle and keep the chest supported."
+    },
+    {
+      "id": "hip_drive",
+      "title": "Hip drive out of the bottom",
+      "source_pages": [22, 32, 35],
+      "supported_views": ["side"],
+      "evidence": "Hip and shoulder trajectories during the first ascent frames.",
+      "standard": "Drive the hips straight up rather than lifting the chest first.",
+      "feedback": "Initiate the ascent by driving the hips up from the bottom."
+    },
+    {
+      "id": "knees_out",
+      "title": "Knee tracking / knees out",
+      "source_pages": [14, 19, 32, 33, 35],
+      "supported_views": [],
+      "evidence": "Knee tracking relative to the feet is a frontal-plane relationship. A single side view cannot establish whether the knees remain parallel to correctly placed feet.",
+      "standard": "Knees should track parallel to correctly placed feet and be shoved out during the descent and bottom position.",
+      "feedback": "Use a front or rear recording for reliable knee-tracking feedback."
+    },
+    {
+      "id": "gaze",
+      "title": "Eye gaze direction",
+      "source_pages": [24, 25, 26, 35],
+      "supported_views": [],
+      "evidence": "A side-view frame may show an eye, but it cannot reliably prove the focal point on the floor several feet ahead.",
+      "standard": "Look down at a point on the floor approximately 4-5 feet in front.",
+      "feedback": "A close camera or coach observation is needed to verify the focal point."
+    },
+    {
+      "id": "bar_placement",
+      "title": "Low-bar placement",
+      "source_pages": [29, 30, 32, 35],
+      "supported_views": [],
+      "evidence": "The bar's placement below the scapular spine is commonly obscured by the shoulder, hands, plates, and camera perspective in a single side-view recording.",
+      "standard": "The bar should rest immediately below the spine of the scapula in its lowest secure position.",
+      "feedback": "Use a close rear-quarter or side close-up to verify bar placement."
+    },
+    {
+      "id": "stance",
+      "title": "Stance and toe angle",
+      "source_pages": [19, 22, 32, 33, 35],
+      "supported_views": [],
+      "evidence": "Foot width and toe-out angle are plan-view relationships and cannot be measured accurately from one side-view image.",
+      "standard": "Heels are about shoulder width apart and toes point out about 30 degrees.",
+      "feedback": "Use a front or overhead recording to assess stance width and toe angle."
+    }
+  ]
+}

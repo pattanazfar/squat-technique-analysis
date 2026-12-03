@@ -1,0 +1,5 @@
+{
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "tsc -b && vite build" },
+  "dependencies": { "react": "latest", "react-dom": "latest" },
+  "devDependencies": { "@types/react": "latest", "@types/react-dom": "latest", "typescript": "latest", "vite": "latest" }
+}

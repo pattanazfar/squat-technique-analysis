@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+psycopg[binary]==3.2.3
+python-multipart==0.0.20
+# passlib 1.7.4 reads bcrypt's legacy version metadata; 4.0.1 retains it.
+bcrypt==4.0.1
+passlib[bcrypt]==1.7.4
+PyJWT==2.10.1
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.20
+email-validator==2.2.0
+python-dotenv==1.0.1
+imageio-ffmpeg==0.6.0
+
